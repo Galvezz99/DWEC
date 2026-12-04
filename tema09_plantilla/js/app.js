@@ -1,5 +1,5 @@
 /*
-  Tarea 9 · DWEC · [Tu nombre y apellidos]
+  Tarea 9 · DWEC · [German Galvez Aranda]
   Laboratorio de eventos.
 
   Cómo usar esta plantilla:
