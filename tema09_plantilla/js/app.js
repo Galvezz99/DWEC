@@ -162,7 +162,7 @@ soloCifras.addEventListener("keydown", (e) => {
 
     //Mensaje explicando pq no se escribe
 
-    aviso2.textContent = `<<${e.key}>> no es una cifra.`;
+    aviso2.textContent = `${e.key} no es una cifra.`;
 
     //Mostramos error en consola
     console.log("Tecla rechazada: ", e.key);
