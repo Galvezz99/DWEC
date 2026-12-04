@@ -67,6 +67,13 @@ btnListener.addEventListener("click", () => {
   anotar1("addEventListener", "Primer manejador");
 });
 
+// Añadimos un segundo manejador.
+// Los dos se mantienen y se ejecutan al pulsar
+
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener", "segundo manejador");
+});
+
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
