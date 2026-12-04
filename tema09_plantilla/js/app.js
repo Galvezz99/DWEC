@@ -127,16 +127,49 @@ function marcar(etiqueta, pulsada) {
   etiqueta.classList.toggle("text-bg-light", !pulsada);
 }
 
-// TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
-//       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
+//Q TECLAS PULSAMOS
 
-// TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
-//       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
-//       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
-//       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
+teclas.addEventListener("keydown", (e) => {
+  //Mostramos la tecla a la q le hemos dado
 
-// TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
-//       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
+  tecla.textContent = e.key;
+
+  //Codigo fisico de esa tecla
+
+  codigo.textContent = e.code;
+
+  //Cmprobamos si pulsamos MAYUS,CTRL O ALT
+  marcar(document.querySelector("#mayus"), e.shiftKey);
+  marcar(document.querySelector("#ctrl"), e.ctrlKey);
+  marcar(document.querySelector("#alt"), e.altKey);
+
+  //Mostramos en consola
+  console.log("Tecla pulsada: ", e.key);
+  console.log("Codigo de la tecla: ", e.code);
+});
+
+//Escribir cifras
+
+//casilla y aviso
+
+const soloCifras = document.querySelector("#soloCifras");
+const aviso2 = document.querySelector("#aviso2");
+
+//Escuchamos cada tecla q se pulsa
+soloCifras.addEventListener("keydown", (e) => {
+  if (e.key.length === 1 && !/[0-9]/.test(e.key) && !e.ctrlKey) {
+    e.preventDefault();
+
+    //Mensaje explicando pq no se escribe
+
+    aviso2.textContent = `<<${e.key}>> no es una cifra.`;
+
+    //Mostramos error en consola
+    console.log("Tecla rechazada: ", e.key);
+  } else {
+    aviso2.textContent = "";
+  }
+});
 
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
