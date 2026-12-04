@@ -57,6 +57,10 @@ btnPropiedad.onclick = function () {
   anotar1("propiedad .onclick", "Segundo manejador");
 };
 
+// Forma 3: addEventListener
+
+const btnAddEventListener = document.getElementById("btnListener");
+
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
