@@ -17,7 +17,6 @@
 
 console.log("app.js cargado");
 
-
 // ============================================================
 // Ejercicio 1 · Tres formas de enganchar un evento
 // ============================================================
@@ -37,26 +36,32 @@ function anotar1(forma, texto) {
 
 // Forma 1: el atributo onclick del HTML llama a esta función. Ya está hecha: es el modelo
 function formaAtributo() {
-  anotar1("atributo onclick", "mezcla HTML y JavaScript; solo se ve en código antiguo");
+  anotar1(
+    "atributo onclick",
+    "mezcla HTML y JavaScript; solo se ve en código antiguo",
+  );
 }
 
-// TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
-//       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
-//       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
+//Seleccionamos el boton con el id
+const btnPropiedad = document.getElementById("btnPropiedad");
 
-// TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+//1º Manejador del evento click
 
-// TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
-//       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
-//       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
+btnPropiedad.onclick = function () {
+  anotar1("propiedad .onclick", "Pimer manejador");
+};
 
-// Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
+//2º Manejador del evento click
+
+btnPropiedad.onclick = function () {
+  anotar1("propiedad .onclick", "Segundo manejador");
+};
+
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
 
 // TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
-
 
 // ============================================================
 // Ejercicio 2 · Teclado
@@ -82,7 +87,6 @@ function marcar(etiqueta, pulsada) {
 
 // TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
 //       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
-
 
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
@@ -114,7 +118,6 @@ function anotar3(e, fase) {
 //         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
 //         registro3.lastElementChild.append(" → stopPropagation()").
 
-
 // ============================================================
 // Ejercicio 4 · Delegación: un solo manejador para toda la lista
 // ============================================================
@@ -125,15 +128,14 @@ const idea = document.querySelector("#idea");
 // Ya está hecha: cuenta las ideas tachadas y escribe «1 de 3» en #totalIdeas
 function actualizarTotal() {
   const hechas = ideas.querySelectorAll(".text-decoration-line-through").length;
-  document.querySelector("#totalIdeas").textContent = `${hechas} de ${ideas.children.length}`;
+  document.querySelector("#totalIdeas").textContent =
+    `${hechas} de ${ideas.children.length}`;
 }
 
 // TODO: crea un <li> como los del HTML (copia sus clases) con un <span class="flex-grow-1"> para el texto y un
 //       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
 //       Ojo: sin addEventListener. De los clics ya se encarga la lista.
-function crearIdea(texto) {
-
-}
+function crearIdea(texto) {}
 
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
 //       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
@@ -149,14 +151,13 @@ function crearIdea(texto) {
 
 actualizarTotal();
 
-
 // ============================================================
 // Ejercicio 5 · Comprobador con expresiones regulares
 // ============================================================
 
 // ^ y $: la expresión tiene que cubrir el texto entero, no solo un trozo
 const REGLAS = {
-  dni: /^[0-9]{8}[A-Z]$/i                                     // ya está hecha: es el modelo
+  dni: /^[0-9]{8}[A-Z]$/i, // ya está hecha: es el modelo
   // TODO: cp: cinco cifras y, al principio, una provincia de 01 a 52. Pista: tres posibilidades
   //       entre paréntesis y separadas por | : 0 y una cifra de 1 a 9, de 1 a 4 y cualquier cifra, 5 y de 0 a 2.
   // TODO: telefono: nueve cifras; la primera, 6, 7, 8 o 9.
@@ -177,12 +178,11 @@ const REGLAS = {
 //       · el total en #aviso5: «Teléfonos ocultados: 3.».
 //       Después prueba a quitar la g: ¿qué cambia?
 
-
 // ============================================================
 // Ejercicio 6 · Preferencias en cookies
 // ============================================================
 
-const TREINTA_DIAS = 60 * 60 * 24 * 30;                      // max-age va en segundos
+const TREINTA_DIAS = 60 * 60 * 24 * 30; // max-age va en segundos
 const formPrefs = document.querySelector("#formPrefs");
 const nombre6 = document.querySelector("#nombre6");
 
@@ -195,18 +195,17 @@ function guardarCookie(nombre, valor) {
 //       document.cookie es un texto: "tema=oscuro; nombre=Luc%C3%ADa". Trocéalo con split("; ") y busca con
 //       find() el trozo que empieza (startsWith) por `${nombre}=`. El valor es todo lo que va detrás de ese "=":
 //       no uses split("="), que se pierde lo que haya detrás de un segundo "=".
-function leerCookie(nombre) {
-
-}
+function leerCookie(nombre) {}
 
 // TODO: vuelve a escribir la cookie vacía, con max-age=0 y el mismo path=/.
-function borrarCookie(nombre) {
-
-}
+function borrarCookie(nombre) {}
 
 // Ya está hecha: pone toda la página en tema claro u oscuro (el atributo data-bs-theme de Bootstrap)
 function aplicarTema(tema) {
-  document.documentElement.setAttribute("data-bs-theme", tema === "oscuro" ? "dark" : "light");
+  document.documentElement.setAttribute(
+    "data-bs-theme",
+    tema === "oscuro" ? "dark" : "light",
+  );
 }
 
 // TODO: lee las cookies "nombre" y "tema" y:
@@ -214,9 +213,7 @@ function aplicarTema(tema) {
 //       · pon el nombre en #nombre6 (o vacía la casilla si no hay);
 //       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
 //       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
-function mostrarPreferencias() {
-
-}
+function mostrarPreferencias() {}
 
 // TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
 //       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
