@@ -59,7 +59,13 @@ btnPropiedad.onclick = function () {
 
 // Forma 3: addEventListener
 
-const btnAddEventListener = document.getElementById("btnListener");
+const btnListener = document.getElementById("btnListener");
+
+//1º Manejador
+
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener", "Primer manejador");
+});
 
 function limpiarRegistro1() {
   registro1.textContent = "";
