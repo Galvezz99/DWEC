@@ -80,12 +80,18 @@ btnListener.addEventListener("click", () => {
 const btnUnaVez = document.getElementById("btnUnaVez");
 
 //Añadimos el evento click
-btnUnaVez.addEventListener("click",(e)=>{
+btnUnaVez.addEventListener("click",(e) =>{
 
 //Escribimos una linea en el registro
   anotar1("addEventListener", "Solo una vez");
 
+//cambiamos el texto del boton
+  e.currentTarget.textContent = "Ya no responde";
 
+  //Mostramos en consola los dos elementos
+
+  console.log("e.target: ", e.target);
+  console.log("e.currentTarget: ", e.currentTarget);
 
 }
 
