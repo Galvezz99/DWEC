@@ -74,6 +74,32 @@ btnListener.addEventListener("click", () => {
   anotar1("addEventListener", "segundo manejador");
 });
 
+//Boton q solo responde 1 vez
+
+//Seleccionamos el boton
+const btnUnaVez = document.getElementById("btnUnaVez");
+
+//Añadimos el evento click
+btnUnaVez.addEventListener("click",(e)=>{
+
+//Escribimos una linea en el registro
+  anotar1("addEventListener", "Solo una vez");
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
