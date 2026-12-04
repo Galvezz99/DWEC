@@ -80,31 +80,32 @@ btnListener.addEventListener("click", () => {
 const btnUnaVez = document.getElementById("btnUnaVez");
 
 //Añadimos el evento click
-btnUnaVez.addEventListener("click",(e) =>{
+btnUnaVez.addEventListener(
+  "click",
+  (e) => {
+    //Escribimos una linea en el registro
+    anotar1("addEventListener", "boton pulsado solo una vez");
 
-//Escribimos una linea en el registro
-  anotar1("addEventListener", "Solo una vez");
+    //cambiamos el texto del boton
+    e.currentTarget.textContent = "Ya no responde";
 
-//cambiamos el texto del boton
-  e.currentTarget.textContent = "Ya no responde";
+    //Mostramos en consola los dos elementos
 
-  //Mostramos en consola los dos elementos
+    console.log("e.target: ", e.target);
+    console.log("e.currentTarget: ", e.currentTarget);
+  },
+  { once: true },
+);
 
-  console.log("e.target: ", e.target);
-  console.log("e.currentTarget: ", e.currentTarget);
+//LIMPIAR REGISTRO
 
-}
+//Seleccionamos el enlace para limpiar
+document.getElementById("limpiar1").addEventListener("click", (e) => {
+  e.preventDefault();
 
-
-
-
-
-
-
-
-
-
-
+  //Limpiamos el registro
+  document.getElementById("registro1").textContent = "";
+});
 
 function limpiarRegistro1() {
   registro1.textContent = "";
