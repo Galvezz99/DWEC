@@ -171,6 +171,26 @@ soloCifras.addEventListener("keydown", (e) => {
   }
 });
 
+//ATAJO TECLADO
+
+document.addEventListener("keydown", (e) => {
+
+if(e.key==="Escape"){
+  //Limpiamos el registro del ejercicio 1
+  document.querySelector("#registro1").textContent = "";
+
+  //Limpiamos el registro del ejercicio 3
+  document.querySelector("#registro3").textContent = "";
+
+  //Vaciamos la casilla
+  teclas.value="";
+}
+
+
+}
+
+
+
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
 // ============================================================
