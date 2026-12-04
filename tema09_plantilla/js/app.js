@@ -174,22 +174,32 @@ soloCifras.addEventListener("keydown", (e) => {
 //ATAJO TECLADO
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    //Limpiamos el registro del ejercicio 1
+    document.querySelector("#registro1").textContent = "";
 
-if(e.key==="Escape"){
-  //Limpiamos el registro del ejercicio 1
-  document.querySelector("#registro1").textContent = "";
+    //Limpiamos el registro del ejercicio 3
+    document.querySelector("#registro3").textContent = "";
 
-  //Limpiamos el registro del ejercicio 3
-  document.querySelector("#registro3").textContent = "";
+    //Vaciamos la casilla
+    teclas.value = "";
 
-  //Vaciamos la casilla
-  teclas.value="";
-}
+    //Devolvemos a su estado inicial
 
+    tecla.textContent = "";
+    codigo.textContent = "-";
 
-}
+    marcar(document.querySelector("#mayus"), false);
+    marcar(document.querySelector("#ctrl"), false);
+    marcar(document.querySelector("#alt"), false);
 
+    //Limpiamos el aviso d las cifras
+    aviso2.textContent = "";
 
+    //Mostramos en consola
+    console.log("Atajo de teclado: Escape. Todo limpio.");
+  }
+});
 
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
