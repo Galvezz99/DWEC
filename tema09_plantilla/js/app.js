@@ -343,39 +343,46 @@ formIdea.addEventListener("submit",(e)=>{
 });
 
 
+//Quitar error al escribir
 
 
+idea.addEventListener("input",()=>{
+
+  //Quitamos la marca de error del campo
+  idea.classList.remove("is-invalid");
+});
 
 
+//DELEGACION EVENTOS
 
 
+ideas.addEventListener("click",(e)=>{
+
+  const li=e.target.closest("li");
+
+  if(li===null){
+    return;
+  }
+
+  //Comprobamos si se ha pulsado el boton de borrar
+
+  if(e.target.classList.contains("btn-close")){
+
+    li.remove();
+
+    console.log("IDEA ELIMINADA");
+  }else{
+    li.classList.toggle("text-decoration-line-through");
+
+    //Cambiamos el color del texto
+    li.classList.toggle("text-body-secondary");
+
+    console.log("ESTADO DE LA IDEA CAMBIADO");
+  }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  actualizarTotal();
+});
 
 
 actualizarTotal();
