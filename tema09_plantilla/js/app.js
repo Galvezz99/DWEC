@@ -302,6 +302,81 @@ boton.className="btn-close";
 
 boton.setAttribute("aria-label","Borrar");
 
+//texto y boton dntro de LI
+li.append(span, boton);
+
+//añadir nueva idea
+
+ideas.append(li);
+
+console.log("Nueva idea creada:",texto);
+
+
+
+//FORM
+
+//seleccionamos el formulario
+const formIdea=document.querySelector("#formIdea");
+
+formIdea.addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const texto=idea.value.trim();
+
+    //comprobamos si esta vacio
+
+    if(texto===""){
+      idea.classList.add("is-invalid");
+      return;
+    }
+
+    //si es correcto quitamos el error
+
+    idea.classList.remove("is-invalid");
+
+    crearIdea(texto);
+
+    e.target.reset();
+
+    actualizarTotal();
+
+    console.log("Formulario enviado correctamente");
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 actualizarTotal();
 
