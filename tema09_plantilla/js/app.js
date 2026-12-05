@@ -267,26 +267,40 @@ function actualizarTotal() {
     `${hechas} de ${ideas.children.length}`;
 }
 
-const ideas = document.querySelector("#ideas");
-const idea = document.querySelector("#idea");
-
-
-//Cuantas ideas estan tachadas
-
-function actualizarTotal() {
-
-  const hechas = ideas.querySelectorAll(".text-decoration-line-through").length;
-
-  //Cuantas ideas estan hechas y cuantas hay
-
-  document.querySelector("#totalIdeas").textContent =
-    `${hechas} de ${ideas.children.length}`;
-}
-
 
 
 function crearIdea(texto) {}
 
+const li=document.createElement("li");
+
+li.clasName="list-group-item d-flex aling-items-center gap-2";
+
+//Creamos un span para guardar el texto
+
+const span=document.createElement("span");
+
+//hacemos q el txto ocupe el espacio disponible
+
+span.className="flex-grow-1";
+
+//Introducir texto recbido en la funcion
+
+span.textContent=texto;
+
+//Boton borrar idea
+
+const boton=document.createElement("button");
+
+
+//Para q no envie ningun formulario
+
+button.type="button";
+
+boton.className="btn-close";
+
+//Descripcion boton
+
+boton.setAttribute("aria-label","Borrar");
 
 
 actualizarTotal();
