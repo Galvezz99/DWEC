@@ -269,7 +269,7 @@ function actualizarTotal() {
 
 
 
-function crearIdea(texto) {}
+function crearIdea(texto) {
 
 const li=document.createElement("li");
 
@@ -311,7 +311,7 @@ ideas.append(li);
 
 console.log("Nueva idea creada:",texto);
 
-
+}
 
 //FORM
 
