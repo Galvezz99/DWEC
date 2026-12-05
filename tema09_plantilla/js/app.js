@@ -273,7 +273,7 @@ function crearIdea(texto) {
 
 const li=document.createElement("li");
 
-li.clasName="list-group-item d-flex aling-items-center gap-2";
+li.className="list-group-item d-flex align-items-center gap-2";
 
 //Creamos un span para guardar el texto
 
@@ -294,7 +294,7 @@ const boton=document.createElement("button");
 
 //Para q no envie ningun formulario
 
-button.type="button";
+boton.type="button";
 
 boton.className="btn-close";
 
