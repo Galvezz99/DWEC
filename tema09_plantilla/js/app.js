@@ -267,22 +267,27 @@ function actualizarTotal() {
     `${hechas} de ${ideas.children.length}`;
 }
 
-// TODO: crea un <li> como los del HTML (copia sus clases) con un <span class="flex-grow-1"> para el texto y un
-//       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
-//       Ojo: sin addEventListener. De los clics ya se encarga la lista.
+const ideas = document.querySelector("#ideas");
+const idea = document.querySelector("#idea");
+
+
+//Cuantas ideas estan tachadas
+
+function actualizarTotal() {
+
+  const hechas = ideas.querySelectorAll(".text-decoration-line-through").length;
+
+  //Cuantas ideas estan hechas y cuantas hay
+
+  document.querySelector("#totalIdeas").textContent =
+    `${hechas} de ${ideas.children.length}`;
+}
+
+
+
 function crearIdea(texto) {}
 
-// TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
-//       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
-//       e.target.reset() y llama a actualizarTotal().
-//       Y al escribir en #idea (evento input), quítale "is-invalid".
 
-// TODO: la delegación. UN solo manejador de click en #ideas, no uno en cada <li>:
-//       · const li = e.target.closest("li"); si es null, no hagas nada;
-//       · si lo pulsado (e.target) tiene la clase "btn-close", borra el li con remove();
-//       · si no, alterna en el li las clases "text-decoration-line-through" y "text-body-secondary";
-//       · al final, actualizarTotal().
-//       Comprueba que funciona igual con las dos ideas del HTML que con las que añades.
 
 actualizarTotal();
 
