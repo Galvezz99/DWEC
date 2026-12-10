@@ -493,9 +493,23 @@ document.querySelector("#verCookies").textContent=document.cookie || "(vacio)";
 document.querySelector("#formPrefs").addEventListener("submit",function(event){
   event.preventDefault();
 
-    
+    let nombre=document.querySelector("#nombre6");
+    let tema=document.querySelector("[name='tema']:checked");
 
+    if(nombre.value.trim()===""){
+      nombre.classList.add("is-invalid");
+      return;
+    }
 
+    nombre.classList.remove("is-invalid");
+
+    //guardar cookie
+
+    document.cookie=`nombre=${encodeURIComponent(nombre.value.trim())}; path=/`;
+
+    document.cookie = `tema=${encodeURIComponent(tema.value)}; path=/`;
+
+    mostrarPreferencias();
 
 
 
