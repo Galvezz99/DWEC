@@ -37,9 +37,15 @@
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
-<img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
+<img src="capturas/3-4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
 
-[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, 
+
+
+la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+
+- event.target: elemento donde realmente se ha producido el evento.
+- event.currentTarget: elemento que tiene asociado el manejador que se está ejecutando.
 
 ### d) Ejercicio 5: expresiones regulares
 
@@ -49,7 +55,7 @@
 
 ### e) Ejercicio 6: preferencias en cookies
 
-<img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
+<img src="capturas/6.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
 [Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
 
