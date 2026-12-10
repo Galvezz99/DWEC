@@ -18,15 +18,22 @@
 
 ### a) La página recién cargada
 
-<img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
+<img src="capturas/1.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
 
 [Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
 
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
-<img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
+<img src="capturas/1,2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
 [El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+
+- onclick: solo permite guardar un manejador por evento. Si asignas otro, sustituye al anterior.
+- addEventListener(): permite registrar varios manejadores para el mismo evento. Por eso se ejecutan los dos.
+ ¿Qué diferencia hay entre e.key y e.code?
+- e.key: indica la tecla o carácter que se ha producido. Puede cambiar según Mayús y el idioma del teclado.
+- e.code: indica la posición física de la tecla en el teclado.
+
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
