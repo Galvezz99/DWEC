@@ -510,10 +510,18 @@ document.querySelector("#formPrefs").addEventListener("submit",function(event){
     document.cookie = `tema=${encodeURIComponent(tema.value)}; path=/`;
 
     mostrarPreferencias();
+});
 
 
+    document.querySelector("#borrarPrefs").addEventListener("click",function(){
 
-})
+      borrarCookie("nombre");
+      borrarCookie("tema");
+
+      document.querySelector("#formPrefs").reset();
+
+      mostrarPreferencias();
+    });
 
 
 
