@@ -432,7 +432,7 @@ function leerCookie(nombre) {
 
 // TODO: vuelve a escribir la cookie vacía, con max-age=0 y el mismo path=/.
 function borrarCookie(nombre) {
-  document.cookie='${nombre}=; max-age=0; path=/`;
+  document.cookie=`${nombre}=; max-age=0; path=/`;
 }
 
 // Ya está hecha: pone toda la página en tema claro u oscuro (el atributo data-bs-theme de Bootstrap)
@@ -448,7 +448,39 @@ function aplicarTema(tema) {
 //       · pon el nombre en #nombre6 (o vacía la casilla si no hay);
 //       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
 //       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
-function mostrarPreferencias() {}
+
+
+function mostrarPreferencias() {
+//leer cookies
+let nombre=leerCookie("nombre");
+let tema=leerCookie("tema");
+
+//Aplicar tema
+let temaActual=tema ||"claro";
+aplicarTema(temaActual);
+
+//Marcar boton
+
+document.querySelector("#temaClaro").checked=temaActual==="claro";
+
+document.querySelector("#temaOscuro").checked=temaActual==="oscuro";
+
+//nombre en la casilla
+
+document.querySelector("#nombre6").value=nombre || "";
+
+//saludo
+if(nombre && tema){
+  document.querySelector("#saludo").textContent=`Hola, ${nombre} Tu tema es el ${tema}`;
+}else{
+  document.querySelector("#saludo").textContent="No hay preferencias guardadas";
+}
+
+//Mostrar cookies
+
+document.querySelector("#verCookies").textContent=document.cookie || "(vacio)";
+
+}
 
 // TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
 //       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
