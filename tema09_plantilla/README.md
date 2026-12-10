@@ -1,6 +1,6 @@
 # Tarea 9 · Laboratorio de eventos
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** [Germán Gálvez Aranda] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
 > **Plantilla de la tarea 9.** Cómo usarla:
 >
@@ -59,14 +59,18 @@ la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas resp
 
 [Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
 
+En la cookie se guarda mi nombre y la preferencia del tema, es este caso OSCURO
+- nombre: nombre de la cookie.
+- encodeURIComponent(): codifica caracteres especiales.
+- path=/: permite que la cookie esté disponible en toda la página web.
+
 ## Reflexión
 
 [De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
 
+El burbujeo hace que los eventos pasen de los elementos hijos a sus elementos padres. Esto nos permite utilizar la delegación de eventos, poniendo un solo evento en el elemento padre para controlar también los elementos que vamos creando después. Así evitamos tener que poner un evento a cada elemento y ahorramos bastante código. 
+
+
 ## Fuentes
-
-- [Título de la página](https://enlace-a-la-fuente)
-
-## Uso de IA
-
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+La documentación la he utilizado como material de consulta para comprender los conceptos y desarrollar las soluciones de la práctica
+- https://developer.mozilla.org/es/
