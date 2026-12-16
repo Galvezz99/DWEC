@@ -48,11 +48,11 @@ class Chocolate {
 
 class Especial{
   constructor(){
-    this.nombre="Especial Galvez";
+    this.nombre="Especial German";
   }
 
   precio(){
-    return 1+ 0.1 * "Galvez".length;
+    return 1+ 0.1 * "German".length;
   }
 }
 
@@ -67,6 +67,8 @@ export function crearBebida(tipo) {
     case "chocolate":
       return new Chocolate();
     // TODO (ejercicio 2): case "especial": que devuelva tu bebida especial, como los de arriba.
+    case "especial":
+      return new Especial();
     default:
       console.error(`crearBebida: no tenemos «${tipo}» en la carta`);
       return null;
