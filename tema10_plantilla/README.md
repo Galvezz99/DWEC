@@ -16,19 +16,23 @@
 
 ### a) Ejercicio 1: los módulos
 
-<img src="capturas/a-modulos.png" alt="La cafetería con mi nombre y la consola con el error de crearBebida" width="600">
+<img src="capturas/1.png" alt="La cafetería con mi nombre y la consola con el error de crearBebida" width="600">
 
 [La página con tu nombre y la consola (F12) después de escribir `crearBebida("cafe")`. ¿Qué error sale y por qué, si la función existe en `bebidas.js`?]
 
+Uncaught ReferenceError: crearBebida is not defined,La función sí existe, pero pertenece al módulo bebidas.js. Aunque app.js la importe, no pasa a ser global ni queda disponible directamente desde la consola del navegador.
+
 ### b) Ejercicio 2: mi bebida y mi extra
 
-<img src="capturas/b-especial.png" alt="La carta con mi bebida especial y mi extra, y un pedido con ellas" width="600">
+<img src="capturas/2.png" alt="La carta con mi bebida especial y mi extra, y un pedido con ellas" width="600">
 
 [La carta y un pedido con tu bebida especial, una de ellas con tu extra. ¿Cuánto cuesta tu bebida y por qué? ¿Cuánto cuesta con tu extra?]
 
+
+
 ### c) Ejercicio 3: el pedido avisa
 
-<img src="capturas/c-firma.png" alt="El pedido después de quitar una bebida, con mi firma y el registro" width="600">
+<img src="capturas/3.png" alt="El pedido después de quitar una bebida, con mi firma y el registro" width="600">
 
 [El pedido después de quitar una bebida con su ×. ¿Qué observadores se han enterado y qué ha cambiado cada uno?]
 

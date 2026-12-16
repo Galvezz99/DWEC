@@ -72,5 +72,5 @@ export function anotar(pedido) {
 
 
 export function firmar(pedido) {
-  document.querySelector("#firma").textContent = `Te atiende [ Kentaro Miura] · ${cuantas(pedido)}`;
+  document.querySelector("#firma").textContent = `Te atiende [ German] · ${cuantas(pedido)}`;
 }
