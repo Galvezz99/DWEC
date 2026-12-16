@@ -79,3 +79,5 @@ document.querySelector("#vaciar").addEventListener("click", () => {
 
 // TODO (ejercicio 3): la primera pintura. Al final de todo, pedido.notificar();
 //       para que los observadores enseñen el pedido vacío nada más abrir la página.
+
+pedido.notificar();
