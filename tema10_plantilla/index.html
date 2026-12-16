@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Cambia los huecos por tu nombre: «Cafetería de Lucía · Lucía Martín Pérez» -->
-  <title>Cafetería de [Tu nombre] · [Tu nombre y apellidos]</title>
+  <title>Cafetería de [German Galvez Aranda] · [Garveh]</title>
 
   <!-- CSS de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -28,7 +28,7 @@
   <!-- NAVBAR con tu nombre -->
   <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
-      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [Tu nombre y apellidos]</span>
+      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [German Galvez Aranda]</span>
       <span class="navbar-text">Tarea 10 · DWEC</span>
     </div>
   </nav>
@@ -36,7 +36,7 @@
   <!-- CABECERA -->
   <header class="bg-body-tertiary border-bottom py-4 mb-4">
     <div class="container">
-      <h1 class="h2 mb-1"><i class="bi bi-cup-hot"></i> Cafetería de [Tu nombre]</h1>
+      <h1 class="h2 mb-1"><i class="bi bi-cup-hot"></i> Cafetería de [German]</h1>
       <p class="lead mb-0 text-body-secondary">Una carta, un pedido y cuatro módulos: Factoría, Decorador, Singleton y Observador, organizados como MVC.</p>
     </div>
   </header>
@@ -64,9 +64,17 @@
                   <input class="form-check-input" type="radio" name="bebida" id="bebidaChocolate" value="chocolate">
                   <label class="form-check-label" for="bebidaChocolate">Chocolate · 1,50 €</label>
                 </div>
+                
                 <!-- TODO (ejercicio 2): copia el bloque del chocolate y conviértelo en tu bebida especial:
                      id="bebidaEspecial", value="especial" (el mismo texto que el case de crearBebida),
                      el for del label igual que el id y el texto «Especial [tu nombre] · [su precio] €». -->
+
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="bebida" id="bebidaEspecial" value="especial">
+                  <label class="form-check-label" for="bebidaEspecial">Especial Galvez · 1,60 €</label>
+                </div>
+
+
               </fieldset>
               <fieldset class="mb-3">
                 <legend class="fs-6 fw-semibold">Extras</legend>
@@ -84,6 +92,14 @@
                 </div>
                 <!-- TODO (ejercicio 2): copia el bloque de la nata y conviértelo en tu extra:
                      id="extra[TuExtra]", value con el nombre que le das en DECORADORES y el texto «[Tu extra] · +[su precio] €». -->
+                 <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extra" id="extraCanela" value="canela">
+                  <label class="form-check-label" for="extraCanela">Canela · +0,30 €</label>
+                </div>
+
+
+
+
               </fieldset>
               <button type="submit" class="btn btn-success w-100"><i class="bi bi-plus-lg"></i> Añadir al pedido</button>
             </form>

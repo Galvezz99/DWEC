@@ -56,15 +56,6 @@ class Especial{
   }
 }
 
-
-
-
-
-
-
-
-
-
 // La Factoría: recibe el tipo como texto (el value de la carta) y devuelve la bebida.
 // Quien la llama no conoce las clases.
 export function crearBebida(tipo) {
