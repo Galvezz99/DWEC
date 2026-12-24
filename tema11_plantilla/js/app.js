@@ -46,9 +46,8 @@ function actualizarContador() {
 // Todos los avisos, más claros
 function marcarTodosLeidos() {
 
-
-
-  
+  $(".aviso").addClass("opacity-50");
+  console.log("Avisos marcados como leidos:", $(".aviso").length);
   // TODO: la clase opacity-50 a todos los .aviso, en una línea y sin forEach
   // TODO: un console.log con cuántos avisos se han marcado
 }
@@ -65,15 +64,32 @@ $(function () {
   // ----------------------------------------------------------
   // Bloque 2 · Eventos  (ejercicio 2)
   // ----------------------------------------------------------
-  // TODO: un solo on("click") para los tres botones .tamano:
-  //   - a #lista se le quitan "small fs-5" y se le pone la clase del botón: $(this).data("clase")
-  //   - el botón pulsado, active; sus hermanos, sin active: .siblings()
-  //   - un console.log con el texto del botón
 
-  // TODO: on("input") en #buscar:
-  //   - el texto con $(this).val(), sin espacios y en minúsculas
-  //   - recorre los .aviso con .each() y muestra u oculta cada uno con .toggle(true/false),
-  //     según si su .text() incluye el texto buscado
+  $(".tamano").on("click",function(){
+    const clase= $(this).data("clase");
+
+    $("#lista").removeClass("small fs-5").addClass(clase);
+
+    $(this).addClass("active").siblings().removeClass("active");
+
+    console.log($(this).text());
+  });
+
+  //Buscar avisos
+
+  $("#buscar").on("input",function(){
+    const texto=$(this).val().trim().toLowerCase();
+
+    $(".aviso").each(function (){
+      const coincide=$(this).text().toLowerCase().includes(texto);
+      $(this).toggle(coincide);
+    });
+  });
+
+
+
+
+
 
 
   // ----------------------------------------------------------
