@@ -95,17 +95,45 @@ $(function () {
   // ----------------------------------------------------------
   // Bloque 3 · Formulario  (ejercicio 3)
   // ----------------------------------------------------------
-  // TODO: #abrirNuevo abre y cierra #panelNuevo con .slideToggle()
 
-  // TODO: al escribir en #tituloAviso, se le quita is-invalid
+    //Abrir y cerrar panel
 
-  // TODO: on("submit") en #formAviso, como en vanilla.js:
-  //   - e.preventDefault()
-  //   - el título con .val().trim(); is-invalid con .toggleClass(…, titulo === ""); si está vacío, return
-  //   - el objeto del aviso (id: Date.now(), titulo, categoria y texto con .val())
-  //   - avisos.unshift(aviso), $("#lista").prepend(crearAviso(aviso)) y actualizarContador()
-  //   - this.reset() (this es el formulario) y cierra el panel con .slideUp()
-  //   - un console.log con el aviso publicado
+    $("#abrirNuevo").on("click",function(){
+      $("#panelNuevo").slideToggle();
+    });
+
+    //Quitar error cuando escribimos
+  
+    $("#tituloAviso").on("input",function (){
+      $(this).removeClass("is-invalid");
+    });
+
+    //Publicar aviso
+
+    $("#formAviso").on("submit",function(e){
+      e.preventDefault();
+      const titulo=$("#tituloAviso").val().trim();
+      $("#tituloAviso").toggleClass("is-invalid",titulo==="");
+
+      if(titulo===""){
+        return;
+      }
+
+      const aviso={
+        id:Date.now(),
+        titulo:titulo,
+        categoria:$("#categoriaAviso").val(),
+        texto:$("#textoAviso").val().trim(),
+      };
+
+      avisos.unshift(aviso);
+      $("#lista").prepend(crearAviso(aviso));
+      actualizarContador();
+
+
+    })
+
+
 
 
   // ----------------------------------------------------------
