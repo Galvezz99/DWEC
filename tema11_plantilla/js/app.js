@@ -87,11 +87,6 @@ $(function () {
   });
 
 
-
-
-
-
-
   // ----------------------------------------------------------
   // Bloque 3 · Formulario  (ejercicio 3)
   // ----------------------------------------------------------
@@ -129,9 +124,7 @@ $(function () {
       avisos.unshift(aviso);
       $("#lista").prepend(crearAviso(aviso));
       actualizarContador();
-
-
-    })
+    });
 
 
 
@@ -139,11 +132,20 @@ $(function () {
   // ----------------------------------------------------------
   // Bloque 4 · Preguntas frecuentes  (ejercicio 4)
   // ----------------------------------------------------------
-  // TODO: on("click") en las .pregunta:
-  //   - ¿estaba abierta? Mira su atributo aria-expanded con .attr()
-  //   - todas las preguntas: aria-expanded "false" y su .signo con "+" (.find())
-  //   - todas las respuestas: .slideUp()
-  //   - si no estaba abierta: la suya, aria-expanded "true" y "−", y su respuesta con .next() y .slideDown()
+    $(".pregunta").on("click",function(){
+      const abierta=$(this).attr("aria-expanded")==="true";
+
+      $(".pregunta").attr("aria-expanded","false");
+      $(".pregunta").find(".signo").text("+");
+
+      $(".pregunta").next().slideUp();
+
+      if(!abierta){
+        $(this).attr("aria-expanded","true");
+        $(this).find(".signo").text("-");
+        $(this).next().slideDown();
+      }
+    });
 
 
   // ----------------------------------------------------------
