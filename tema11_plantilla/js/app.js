@@ -156,4 +156,21 @@ $(function () {
   //   - fuera del array con filter()
   //   - .fadeOut(300, function () { … }) y, al terminar, $(this).remove() y actualizarContador()
   //   - un console.log con el id borrado
+
+    $("#lista").on("click", ".btn-close",function(){
+      const aviso=$(this).closest(".aviso");
+      const id=aviso.data("id");
+
+      avisos=avisos.filter((a)=>a.id !==id);
+
+      aviso.fadeOut(300,function(){
+        $(this).remove();
+        actualizarContador();
+      });
+
+      console.log("Aviso borrado", id);
+    });
+
+
+
 });
