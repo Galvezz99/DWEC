@@ -63,7 +63,7 @@
 
 <img src="capturas/6.png" alt="Las preguntas frecuentes con una abierta" width="600">
 
-[Una pregunta abierta. ¿Cómo sabe tu código si la pregunta pulsada estaba abierta?]
+[Una pregunta abierta. ¿Cómo sabe tu código si la pregunta pulsada estaba abierta?]: Por el atributo aria-expanded = true para abierta y false cerrada
 
 ## Reflexión
 
@@ -71,8 +71,9 @@
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+-https://api.jquery.com/
 
-## Uso de IA
+https://api.jquery.com/category/selectors
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+https://api.jquery.com/on/?utm_source=google.es
+
