@@ -30,31 +30,38 @@
 
 ### a) La página con jQuery
 
-<img src="capturas/a-pagina.png" alt="El tablón con jQuery recién cargado" width="600">
+<img src="capturas/1.png" alt="El tablón con jQuery recién cargado" width="600">
 
 [Tu nombre en la navbar, los avisos y el contador. ¿Se diferencia en algo de `vanilla.html`?]
 
 ### b) jQuery en la consola
 
-<img src="capturas/b-consola.png" alt="La consola con jQuery.fn.jquery, $('.aviso') y document.querySelectorAll('.aviso')" width="600">
+<img src="capturas/2.png" alt="La consola con jQuery.fn.jquery, $('.aviso') y document.querySelectorAll('.aviso')" width="600">
 
-[Con la consola abierta (F12) en `index.html`, escribe `jQuery.fn.jquery`, `$(".aviso")` y `document.querySelectorAll(".aviso")`. ¿Qué versión carga la página? ¿Qué devuelve cada selección y en qué se diferencian?]
+[Con la consola abierta (F12) en `index.html`, escribe `jQuery.fn.jquery`, `$(".aviso")` y `document.querySelectorAll(".aviso")`.
+ ¿Qué versión carga la página?: jQuery 3.8.0
+
+¿Qué devuelve cada selección y en qué se diferencian?:
+
+-$(".aviso"):devuelve un objeto jQuery con 5 elementos q tienen la clase aviso
+
+-document.querySelectorAll(".aviso"):devuelve una NodeList con los mismos 5 elementos
 
 ### c) Ejercicio 2: eventos
 
-<img src="capturas/c-eventos.png" alt="La lista con el texto grande y el buscador filtrando" width="600">
+<img src="capturas/3.png" alt="La lista con el texto grande y el buscador filtrando" width="600">
 
 [Con A+ activo y una palabra en el buscador. ¿Cuántos `on()` has necesitado para los tres botones del tamaño? ¿Y cuántos `addEventListener` hay en `vanilla.js`?]
 
 ### d) Ejercicio 3: el formulario
 
-<img src="capturas/d-formulario.png" alt="El panel del nuevo aviso abierto, con el error en el título vacío" width="600">
+<img src="capturas/5.png" alt="El panel del nuevo aviso abierto, con el error en el título vacío" width="600">
 
 [El panel abierto y el error al publicar con el título vacío. ¿Qué diferencia ves al abrir el panel en las dos páginas?]
 
 ### e) Ejercicio 4: las preguntas frecuentes
 
-<img src="capturas/e-faq.png" alt="Las preguntas frecuentes con una abierta" width="600">
+<img src="capturas/6.png" alt="Las preguntas frecuentes con una abierta" width="600">
 
 [Una pregunta abierta. ¿Cómo sabe tu código si la pregunta pulsada estaba abierta?]
 
